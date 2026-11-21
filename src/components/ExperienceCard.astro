@@ -13,8 +13,8 @@ const uid = `job-${job.id}`;
 <article class="tile group rounded-[20px] bg-white text-[color:var(--color-ink)] shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-transform duration-300 hover:-translate-y-1.5">
   <div class="px-8 pt-12 text-center sm:px-10">
     <h3 class="text-[clamp(24px,3vw,34px)]">{job.role}</h3>
-    <p class="mx-auto mt-2 max-w-[30em] text-sm font-semibold text-[color:var(--color-blue)]">
-      {job.company} · {job.location}
+    <p class="mx-auto mt-2 max-w-[30em] text-sm font-semibold text-[color:var(--color-blue-ink)]">
+      {job.company} · {job.location}{" "}
       <span class="whitespace-nowrap">· {job.period}</span>
     </p>
 
@@ -60,7 +60,7 @@ const uid = `job-${job.id}`;
               <p class="mx-auto mt-4 max-w-[32em] text-[13px] text-[color:var(--color-ink-faint)]">
                 {tab.tags.join(" · ")}
               </p>
-              <Visual kind={tab.visual} tone="light" />
+              <Visual kind={tab.visual} />
             </div>
           ))}
         </div>
@@ -74,7 +74,7 @@ const uid = `job-${job.id}`;
               <p class="mx-auto mt-4 max-w-[32em] text-[13px] text-[color:var(--color-ink-faint)]">
                 {tab.tags.join(" · ")}
               </p>
-              <Visual kind={tab.visual} tone="light" />
+              <Visual kind={tab.visual} />
             </>
           ))}
         </div>

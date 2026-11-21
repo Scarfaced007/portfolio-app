@@ -11,7 +11,9 @@ export default defineConfig({
   site: 'https://shashankgautam.dev',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // /cv is intentionally noindex + disallowed in robots.txt, so it must not
+  // appear in the sitemap either — contradicting signals get pages dropped.
+  integrations: [sitemap({ filter: (page) => !page.includes("/cv") })],
   vite: {
     plugins: [tailwindcss()],
   },

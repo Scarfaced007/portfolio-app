@@ -23,12 +23,14 @@ import { heroMetrics } from "../content/portfolio";
         class="block bg-gradient-to-r from-[#7dc4ff] via-[color:var(--color-blue)] to-[#a259ff] bg-clip-text text-transparent"
         >{site.hero.headline[1]}</span
       >
-      <span class="relative block">
-        {site.hero.headline[2]}
-        <span
-          class="absolute inset-x-0 bottom-[0.08em] -z-10 h-[0.14em] origin-left scale-x-0 bg-[color:var(--color-blue)] opacity-35 [animation:swipe_0.9s_0.8s_cubic-bezier(0.2,0.8,0.2,1)_forwards]"
-          aria-hidden="true"></span>
-      </span>
+      <span class="block"
+        ><span class="relative isolate inline-block"
+          >{site.hero.headline[2]}<span
+            class="swipe-underline absolute inset-x-0 bottom-[0.02em] -z-10 h-[0.09em] rounded-full bg-[color:var(--color-blue-bright)] opacity-70"
+            aria-hidden="true"
+          ></span></span
+        ></span
+      >
     </h1>
 
     <p
@@ -69,10 +71,11 @@ import { heroMetrics } from "../content/portfolio";
         heroMetrics.map((metric, i) => (
           <div
             class:list={[
-              "px-4 text-center",
+              "flex flex-col-reverse px-4 text-center",
               i > 0 ? "sm:border-l sm:border-white/15" : "",
             ]}
           >
+            <dt class="mt-1 text-xs text-[color:var(--color-onblack-faint)]">{metric.label}</dt>
             <dd
               class="font-[family-name:var(--font-display)] text-[clamp(26px,3.4vw,40px)] font-bold tracking-tight"
               data-count-to={metric.countTo}
@@ -82,7 +85,6 @@ import { heroMetrics } from "../content/portfolio";
             >
               {metric.value}
             </dd>
-            <dt class="mt-1 text-xs text-[color:var(--color-onblack-faint)]">{metric.label}</dt>
           </div>
         ))
       }
@@ -103,9 +105,22 @@ import { heroMetrics } from "../content/portfolio";
 </section>
 
 <style>
+  /* `transform`, not `scale`: the element starts at scaleX(0) and grows.
+     Keeping it in one property avoids the Tailwind `scale-x-0` clash. */
+  .swipe-underline {
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: swipe 0.9s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
   @keyframes swipe {
     to {
       transform: scaleX(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .swipe-underline {
+      transform: scaleX(1);
+      animation: none;
     }
   }
 </style>

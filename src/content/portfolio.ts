@@ -10,7 +10,7 @@ export const experience = defineCollection(experienceSchema, [
     role: "Software Development Intern",
     company: "Toyota Industries Corporation",
     location: "Takahama, Aichi, Japan",
-    period: "2026",
+    period: "May–Jul 2026",
     order: 1,
     hook: "Anomalous autonomous vehicles give an operator seconds, not menus. I built what they see in those seconds.",
     tabs: [
@@ -39,7 +39,7 @@ export const experience = defineCollection(experienceSchema, [
     role: "Front-End Development Intern",
     company: "Happypot Garden Pvt. Ltd.",
     location: "Jhansi, India",
-    period: "2023",
+    period: "Sep–Nov 2023",
     order: 2,
     hook: "A small business with a site that leaked users. I rebuilt the interfaces behind real tests, and the numbers moved.",
     tabs: [
@@ -58,7 +58,7 @@ export const research = defineCollection(researchSchema, [
     id: "embedding-compression",
     title: "Sanskrit–English Embedding Compression",
     org: "IIT Jodhpur",
-    period: "2026",
+    period: "Feb–Mar 2026",
     order: 1,
     hook: "We shrank a Sanskrit model 6× — without losing the poems.",
     body: "A custom PyTorch MLP with GELU activations and LayerNorm compresses paraphrase-multilingual-MiniLM-L12-v2 from 384 to 64 dimensions via negative sampling. Cross-lingual alignment held at 0.7881 average cosine similarity despite 80%+ compression, stress-tested on archaic vocabulary and Devanagari code-mixing, visualised with 2D t-SNE.",

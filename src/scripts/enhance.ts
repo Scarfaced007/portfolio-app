@@ -4,6 +4,12 @@
  * with this script blocked.
  */
 
+declare global {
+  interface Window {
+    __enhanced?: boolean;
+  }
+}
+
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- reveal on scroll ---------- */
@@ -88,15 +94,13 @@ function initProgress() {
     bar.style.transform = `scaleX(${max > 0 ? doc.scrollTop / max : 0})`;
     queued = false;
   };
-  addEventListener(
-    "scroll",
-    () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue, { passive: true });
   update();
 }
 
@@ -147,6 +151,31 @@ function initTabs() {
   }
 }
 
+/* ---------- mobile nav disclosure ---------- */
+function initDisclosure() {
+  const menus = document.querySelectorAll<HTMLDetailsElement>("header details");
+  if (!menus.length) return;
+
+  // Native <details> is keyboard- and screen-reader-operable on its own; we
+  // only add the behaviours users expect from a menu: close on navigation,
+  // close on Escape, close on outside click.
+  for (const menu of menus) {
+    menu.querySelectorAll("a").forEach((link) =>
+      link.addEventListener("click", () => menu.removeAttribute("open")),
+    );
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        menu.removeAttribute("open");
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!menu.open) return;
+      if (!menu.contains(event.target as Node)) menu.removeAttribute("open");
+    });
+  }
+}
+
 /* ---------- before/after drag comparison ---------- */
 function initCompare() {
   const root = document.querySelector<HTMLElement>("[data-compare]");
@@ -160,10 +189,12 @@ function initCompare() {
 
 /* ---------- go ---------- */
 function boot(): void {
+  window.__enhanced = true;
   initReveal();
   initCounters();
   initProgress();
   initTabs();
+  initDisclosure();
   initCompare();
 };
 

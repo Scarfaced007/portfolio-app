@@ -9,14 +9,18 @@ import type { VisualKind } from "../content/schema";
 
 interface Props {
   kind: VisualKind;
-  tone?: "light" | "dark";
 }
 
-const { kind, tone = "dark" } = Astro.props;
-const bg = tone === "dark" ? "bg-[#050507]" : "bg-white/60";
+const { kind } = Astro.props;
 ---
 
-<div class:list={["viz w-full min-w-0 overflow-hidden", bg]} aria-hidden="true" data-visual={kind}>
+<div
+  class="viz mt-6 w-full min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-[#050507]"
+  data-visual={kind}
+  aria-hidden={kind === "deepfake" ? undefined : "true"}
+  role={kind === "deepfake" ? "group" : undefined}
+  aria-label={kind === "deepfake" ? "Before and after comparison" : undefined}
+>
   {
     kind === "hmi-alert" && (
       <div class="mx-auto w-full max-w-[460px] rounded-2xl border border-white/12 bg-white/5 p-4 backdrop-blur sm:p-6">
@@ -78,7 +82,7 @@ const bg = tone === "dark" ? "bg-[#050507]" : "bg-white/60";
             <div class="lat-nats h-full rounded-full bg-gradient-to-r from-[#30d158] to-[color:var(--color-blue)]"></div>
           </div>
         </div>
-        <p class="mt-4 text-center text-xs text-[color:var(--color-ink-faint)]">Same payload, ~13× faster</p>
+        <p class="mt-4 text-center text-xs text-[color:var(--color-onblack-faint)]">Same payload, ~13× faster</p>
       </div>
     )
   }
@@ -131,9 +135,9 @@ const bg = tone === "dark" ? "bg-[#050507]" : "bg-white/60";
             />
           ))}
         </div>
-        <div class="mt-5 flex items-center justify-center gap-3 text-sm text-[color:var(--color-ink-soft)]">
+        <div class="mt-5 flex items-center justify-center gap-3 text-sm text-[color:var(--color-onblack-soft)]">
           <svg width="46" height="46" viewBox="0 0 46 46" class="shrink-0">
-            <circle cx="23" cy="23" r="18" fill="none" stroke="#d2d2d7" stroke-width="6" />
+            <circle cx="23" cy="23" r="18" fill="none" stroke="#3a3a3f" stroke-width="6" />
             <circle
               cx="23"
               cy="23"
@@ -147,7 +151,7 @@ const bg = tone === "dark" ? "bg-[#050507]" : "bg-white/60";
               transform="rotate(-90 23 23)"
             />
           </svg>
-          <span><b class="text-[22px] text-[color:var(--color-ink)]">0.7881</b> avg cosine similarity</span>
+          <span><b class="text-[22px] text-white">0.7881</b> avg cosine similarity</span>
         </div>
       </div>
     )
@@ -160,13 +164,19 @@ const bg = tone === "dark" ? "bg-[#050507]" : "bg-white/60";
           class="compare relative mx-auto h-[220px] w-full max-w-[460px] cursor-ew-resize overflow-hidden rounded-2xl border border-white/15 sm:h-[240px]"
           data-compare
         >
-          <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#04140a] to-[#0a2e16] text-[86px]">
-            🧑
-            <span class="rounded-full border border-[#30d158] bg-[#30d158]/15 px-4 py-1.5 text-xs font-bold text-[#7de89b]">✓ REAL</span>
+          <div class="absolute inset-0 bg-gradient-to-b from-[#04140a] to-[#0a2e16]">
+            <span class="absolute inset-0 flex items-center justify-center text-[86px]">🧑</span>
+            <span
+              class="absolute bottom-4 left-[25%] -translate-x-1/2 whitespace-nowrap rounded-full border border-[#30d158] bg-[#30d158]/15 px-4 py-1.5 text-xs font-bold text-[#7de89b]"
+              >✓ REAL</span
+            >
           </div>
-          <div class="compare-fake absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#1c0505] to-[#3a0d0d] text-[86px]">
-            🧟
-            <span class="rounded-full border border-[#ff453a] bg-[#ff453a]/20 px-4 py-1.5 text-xs font-bold text-[#ff8f88]">✕ FLAGGED</span>
+          <div class="compare-fake absolute inset-0 bg-gradient-to-b from-[#1c0505] to-[#3a0d0d]">
+            <span class="absolute inset-0 flex items-center justify-center text-[86px]">🧟</span>
+            <span
+              class="absolute bottom-4 left-[75%] -translate-x-1/2 whitespace-nowrap rounded-full border border-[#ff453a] bg-[#ff453a]/20 px-4 py-1.5 text-xs font-bold text-[#ff8f88]"
+              >✕ FLAGGED</span
+            >
           </div>
           <div class="compare-handle absolute inset-y-0 left-[var(--pos,50%)] w-0.5 -translate-x-1/2 bg-white/90 shadow-[0_0_18px_rgba(255,255,255,0.8)]">
             <span class="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[13px] font-bold text-black">⟨⟩</span>
@@ -177,7 +187,7 @@ const bg = tone === "dark" ? "bg-[#050507]" : "bg-white/60";
             max="96"
             value="50"
             aria-label="Reveal the flagged half of the comparison"
-            class="absolute inset-x-0 bottom-0 h-8 w-full cursor-ew-resize opacity-0"
+            class="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
           />
         </div>
         <p class="mt-4 text-center text-xs text-[color:var(--color-onblack-faint)]">

@@ -77,13 +77,20 @@ const person = {
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         document.documentElement.classList.add("js");
         if (reduce) document.documentElement.classList.add("reduce-motion");
+
+        // Reveal-on-scroll hides content until JS shows it. If the enhancement
+        // bundle never boots (blocked, network error, old browser), un-hide it:
+        // a broken script must never mean an empty page.
+        setTimeout(function () {
+          if (!window.__enhanced) document.documentElement.classList.remove("js");
+        }, 2500);
       })();
     </script>
   </head>
 
   <body>
     <a
-      href="#work"
+      href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-black"
       >Skip to content</a
     >
