@@ -1,0 +1,111 @@
+---
+import HeroStage from "./HeroStage.astro";
+import { site } from "../content/site";
+import { heroMetrics } from "../content/portfolio";
+---
+
+<section id="top" class="relative overflow-hidden bg-black pb-24 pt-[130px] text-center">
+  <!-- aurora -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_480px_at_50%_-80px,rgba(0,113,227,0.22),transparent_65%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-[1024px] px-5">
+    <p class="kicker text-[color:var(--color-blue-bright)]">
+      {site.name} — {site.hero.eyebrow}
+    </p>
+
+    <h1 class="mt-4 text-[clamp(40px,6.2vw,82px)]">
+      <span class="block">{site.hero.headline[0]}</span>
+      <span
+        class="block bg-gradient-to-r from-[#7dc4ff] via-[color:var(--color-blue)] to-[#a259ff] bg-clip-text text-transparent"
+        >{site.hero.headline[1]}</span
+      >
+      <span class="relative block">
+        {site.hero.headline[2]}
+        <span
+          class="absolute inset-x-0 bottom-[0.08em] -z-10 h-[0.14em] origin-left scale-x-0 bg-[color:var(--color-blue)] opacity-35 [animation:swipe_0.9s_0.8s_cubic-bezier(0.2,0.8,0.2,1)_forwards]"
+          aria-hidden="true"></span>
+      </span>
+    </h1>
+
+    <p
+      class="mx-auto mt-6 max-w-[34em] text-[clamp(17px,2.2vw,21px)] leading-snug text-[color:var(--color-onblack-soft)]"
+    >
+      {site.hero.sub}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+      <a
+        href="#work"
+        class="rounded-full bg-[color:var(--color-blue)] px-7 py-2.5 text-[17px] text-white transition-transform hover:scale-[1.03] hover:bg-[#0a84ff]"
+        >See the work</a
+      >
+      <a
+        href={site.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-[color:var(--color-blue-bright)] bg-[color:var(--color-blue-bright)]/8 px-7 py-2.5 text-[17px] text-[color:var(--color-blue-bright)] transition-colors hover:bg-[color:var(--color-blue-bright)]/15"
+        >GitHub ↗</a
+      >
+      <a
+        href={site.links.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-[color:var(--color-blue-bright)] bg-[color:var(--color-blue-bright)]/8 px-7 py-2.5 text-[17px] text-[color:var(--color-blue-bright)] transition-colors hover:bg-[color:var(--color-blue-bright)]/15"
+        >LinkedIn ↗</a
+      >
+    </div>
+
+    <HeroStage />
+
+    <!-- outcome metrics -->
+    <dl
+      class="mx-auto mt-10 grid max-w-[900px] grid-cols-2 gap-y-7 border-t border-white/15 pt-7 sm:grid-cols-4 sm:gap-0"
+    >
+      {
+        heroMetrics.map((metric, i) => (
+          <div
+            class:list={[
+              "px-4 text-center",
+              i > 0 ? "sm:border-l sm:border-white/15" : "",
+            ]}
+          >
+            <dd
+              class="font-[family-name:var(--font-display)] text-[clamp(26px,3.4vw,40px)] font-bold tracking-tight"
+              data-count-to={metric.countTo}
+              data-prefix={metric.prefix ?? ""}
+              data-suffix={metric.suffix ?? ""}
+              data-decimals={String(metric.decimals)}
+            >
+              {metric.value}
+            </dd>
+            <dt class="mt-1 text-xs text-[color:var(--color-onblack-faint)]">{metric.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <a
+      href="#work"
+      class="mt-12 inline-flex flex-col items-center gap-2 text-[11px] tracking-[0.14em] text-[color:var(--color-onblack-faint)]"
+    >
+      SCROLL
+      <span class="relative block h-9 w-[22px] rounded-xl border border-[#48484e]">
+        <span
+          class="absolute left-1/2 top-[7px] h-2 w-1 -translate-x-1/2 rounded-full bg-[color:var(--color-blue-bright)] motion-safe:animate-bounce"
+        ></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<style>
+  @keyframes swipe {
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>

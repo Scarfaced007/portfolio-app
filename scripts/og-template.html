@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "SG";
+        src: url("C:/Users/shash/portfolios/portfolio-app/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: "JB";
+        src: url("C:/Users/shash/portfolios/portfolio-app/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+        font-weight: 100 800;
+      }
+      * { margin: 0; box-sizing: border-box; }
+      body {
+        width: 1200px; height: 630px; background: #000; color: #f5f5f7;
+        font-family: "SG", system-ui, sans-serif; overflow: hidden; position: relative;
+      }
+      .glow {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(760px 420px at 16% -12%, rgba(0,113,227,.38), transparent 62%),
+          radial-gradient(620px 420px at 96% 108%, rgba(162,89,255,.3), transparent 60%);
+      }
+      .grid {
+        position: absolute; left: -5%; right: -5%; bottom: -12%; height: 48%;
+        background:
+          repeating-linear-gradient(90deg, rgba(125,196,255,.16) 0 1px, transparent 1px 58px),
+          repeating-linear-gradient(0deg, rgba(125,196,255,.16) 0 1px, transparent 1px 44px);
+        transform: perspective(620px) rotateX(62deg);
+        mask-image: linear-gradient(180deg, transparent, #000 62%);
+      }
+      .crystal {
+        position: absolute; right: 96px; top: 178px; width: 250px; height: 250px;
+        transform: rotate(45deg);
+        background: linear-gradient(135deg, #9fd0ff, #0071e3 55%, #3b0764);
+        border-radius: 44px; opacity: .92;
+        box-shadow: 0 0 140px rgba(0,113,227,.55), inset -30px -30px 70px rgba(0,0,0,.5);
+      }
+      .crystal-ring {
+        position: absolute; right: 40px; top: 122px; width: 362px; height: 362px;
+        border: 1px solid rgba(125,196,255,.32); border-radius: 50%;
+        transform: rotate(-18deg) scaleY(.42);
+      }
+      .wrap { position: relative; padding: 66px 72px 56px; height: 100%; display: flex; flex-direction: column; }
+      .eyebrow { font-family: "JB", monospace; font-size: 18px; font-weight: 700; letter-spacing: .2em; color: #2997ff; text-transform: uppercase; }
+      h1 { font-size: 64px; line-height: 1.03; letter-spacing: -0.035em; font-weight: 700; margin-top: 28px; max-width: 13.5ch; }
+      h1 em { font-style: normal; background: linear-gradient(100deg,#7dc4ff,#0071e3 58%,#a259ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .metrics { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 26px; }
+      .metric b { display: block; font-size: 36px; letter-spacing: -0.02em; }
+      .metric span { font-family: "JB", monospace; font-size: 14px; letter-spacing: .07em; color: #a1a1a6; }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="grid"></div>
+    <div class="crystal-ring"></div>
+    <div class="crystal"></div>
+    <div class="wrap">
+      <p class="eyebrow">Shashank Kumar Gautam · IIT Jodhpur</p>
+      <h1>Interfaces that <em>answer in two seconds.</em></h1>
+      <div class="metrics">
+        <div class="metric"><b>−50%</b><span>mishap risk</span></div>
+        <div class="metric"><b>6×</b><span>smaller NLP model</span></div>
+        <div class="metric"><b>13×</b><span>faster protocol</span></div>
+        <div class="metric"><b>+20%</b><span>more engagement</span></div>
+      </div>
+    </div>
+  </body>
+</html>

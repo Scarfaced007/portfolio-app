@@ -1,0 +1,51 @@
+---
+import { site } from "../content/site";
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 h-[52px] border-b border-white/10 bg-black/80 backdrop-saturate-150 backdrop-blur-xl"
+>
+  <nav
+    class="mx-auto flex h-full max-w-[1024px] items-center justify-between px-5"
+    aria-label="Primary"
+  >
+    <a href="#top" class="text-[15px] font-semibold tracking-tight">
+      Shashank <span class="text-[color:var(--color-blue-bright)]">Gautam</span>
+    </a>
+
+    <div class="flex items-center gap-5">
+      <ul class="hidden items-center gap-6 md:flex">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="group relative text-sm text-white/90 transition-colors hover:text-white"
+              >
+                {item.label}
+                <span
+                  class="absolute inset-x-0 -bottom-1 h-px origin-right scale-x-0 bg-current transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="#contact"
+        class="rounded-full bg-[color:var(--color-blue)] px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#0a84ff]"
+        >Contact</a
+      >
+    </div>
+  </nav>
+</header>
+
+<!-- reading progress -->
+<div class="fixed inset-x-0 top-0 z-[60] h-0.5" aria-hidden="true">
+  <div
+    data-progress
+    class="h-full origin-left scale-x-0 bg-gradient-to-r from-[color:var(--color-blue)] to-[#a259ff]"
+  >
+  </div>
+</div>
