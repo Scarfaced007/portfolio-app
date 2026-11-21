@@ -22,6 +22,8 @@ src/
 │   ├── schema.ts       # zod schemas + defineCollection()
 │   ├── site.ts         # identity, nav, section copy
 │   ├── portfolio.ts    # experience, research, hero metrics
+│   ├── cases.ts        # case studies (constraint → decision → trade-off)
+│   ├── now.ts          # the dated "Now" block — edit monthly
 │   └── about.ts        # skills, education, certifications, community
 ├── components/         # presentational, one job each
 │   ├── SiteHeader.astro
@@ -30,17 +32,21 @@ src/
 │   ├── ResearchSection.astro ResearchCard.astro
 │   ├── StackSection.astro    AboutSection.astro
 │   ├── ContactSection.astro  SectionHeader.astro
+│   ├── TwoSeconds.astro # scroll-scrubbed HMI sequence (the signature moment)
+│   ├── NowSection.astro # dated status block
 │   └── Visual.astro    # six decorative diagrams, one switch
 ├── layouts/
 │   └── BaseLayout.astro # <head>, SEO/OG/JSON-LD, skip link
 ├── scripts/
-│   ├── enhance.ts      # reveal, counters, progress, tabs, compare (progressive)
+│   ├── enhance.ts      # reveal, counters, progress, tabs, compare, toc (progressive)
+│   ├── seconds.ts      # scroll scrub for TwoSeconds.astro
 │   ├── crystal.ts      # decides *whether* to load 3D
 │   └── crystal-scene.ts# the three.js scene itself
 ├── styles/global.css   # tokens, base layer, utilities
 └── pages/
     ├── index.astro
-    └── cv.astro        # printable CV, same content as the site
+    ├── cv.astro        # printable CV, same content as the site
+    └── work/[slug].astro # case studies generated from content/cases.ts
 ```
 
 ## Commands

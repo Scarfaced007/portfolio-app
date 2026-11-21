@@ -13,6 +13,7 @@ export const experience = defineCollection(experienceSchema, [
     period: "May–Jul 2026",
     order: 1,
     hook: "Anomalous autonomous vehicles give an operator seconds, not menus. I built what they see in those seconds.",
+    caseSlug: "toyota-hmi",
     tabs: [
       {
         label: "Safety alerts",
@@ -61,6 +62,7 @@ export const research = defineCollection(researchSchema, [
     period: "Feb–Mar 2026",
     order: 1,
     hook: "We shrank a Sanskrit model 6× — without losing the poems.",
+    caseSlug: "sanskrit-embeddings",
     body: "A custom PyTorch MLP with GELU activations and LayerNorm compresses paraphrase-multilingual-MiniLM-L12-v2 from 384 to 64 dimensions via negative sampling. Cross-lingual alignment held at 0.7881 average cosine similarity despite 80%+ compression, stress-tested on archaic vocabulary and Devanagari code-mixing, visualised with 2D t-SNE.",
     tags: ["PyTorch", "NLP", "Transformers", "t-SNE"],
     visual: "embedding",

@@ -23,6 +23,17 @@ const uid = `job-${job.id}`;
     </p>
 
     {
+      job.caseSlug && (
+        <a
+          href={`/work/${job.caseSlug}`}
+          class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-black/15 px-4 py-1.5 text-[13px] font-semibold text-[color:var(--color-ink)] transition-colors hover:border-black hover:bg-[color:var(--color-ink)] hover:text-white"
+        >
+          Read the case study <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+
+    {
       job.tabs.length > 1 ? (
         <div data-tabs class="mt-7">
           <div

@@ -176,6 +176,40 @@ function initDisclosure() {
   }
 }
 
+/* ---------- table of contents (case studies) ---------- */
+function initToc() {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+  if (!links.length || !("IntersectionObserver" in window)) return;
+
+  const targets = links
+    .map((link) => document.getElementById(link.dataset.tocLink ?? ""))
+    .filter((el): el is HTMLElement => Boolean(el));
+  if (!targets.length) return;
+
+  const setCurrent = (id: string) => {
+    for (const link of links) {
+      const on = link.dataset.tocLink === id;
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+
+  // rootMargin biases the "current" section to whatever is just under the
+  // header, which is what a reader is actually looking at.
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) setCurrent(visible.target.id);
+    },
+    { rootMargin: "-20% 0px -70% 0px", threshold: 0 },
+  );
+
+  targets.forEach((t) => io.observe(t));
+  setCurrent(targets[0]!.id);
+}
+
 /* ---------- before/after drag comparison ---------- */
 function initCompare() {
   const root = document.querySelector<HTMLElement>("[data-compare]");
@@ -195,6 +229,7 @@ function boot(): void {
   initProgress();
   initTabs();
   initDisclosure();
+  initToc();
   initCompare();
 };
 

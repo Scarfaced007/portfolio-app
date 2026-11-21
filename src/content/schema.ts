@@ -34,6 +34,8 @@ export const experienceSchema = z.object({
   /** ISO-ish sort key: newest first */
   order: z.number(),
   hook: z.string(),
+  /** Optional deep dive at /work/<slug> */
+  caseSlug: z.string().optional(),
   tabs: z
     .array(
       z.object({
@@ -54,11 +56,53 @@ export const researchSchema = z.object({
   order: z.number(),
   hook: z.string(),
   body: z.string(),
+  caseSlug: z.string().optional(),
   tags: z.array(z.string()),
   visual: visualSchema,
   links: z
     .array(z.object({ label: z.string(), href: z.url() }))
     .default([]),
+});
+
+/**
+ * A case study is the long form behind a card: the constraint, the decision,
+ * the rejected alternative and what it cost. All fields required — a case
+ * study that skips its trade-offs is marketing, not engineering.
+ */
+export const caseDecisionSchema = z.object({
+  /** What was chosen, phrased as a decision and not a feature. */
+  choice: z.string(),
+  why: z.string(),
+  /** The thing this cost. Required: no decision is free. */
+  tradeoff: z.string(),
+});
+
+export const caseStudySchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  kicker: z.string(),
+  title: z.string(),
+  subtitle: z.string(),
+  period: z.string(),
+  role: z.string(),
+  org: z.string(),
+  order: z.number(),
+  accentMetric: z.object({ value: z.string(), label: z.string() }),
+  problem: z.object({
+    heading: z.string(),
+    body: z.string(),
+    pullQuote: z.string(),
+  }),
+  constraints: z.array(z.object({ title: z.string(), body: z.string() })).min(2),
+  decisions: z.array(caseDecisionSchema).min(2),
+  build: z.array(z.string()).min(1),
+  outcome: z.object({
+    heading: z.string(),
+    body: z.string(),
+    metrics: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
+  }),
+  lessons: z.array(z.string()).min(1),
+  relatedVisual: visualSchema,
 });
 
 export const skillGroupSchema = z.object({
@@ -78,6 +122,7 @@ export type Experience = z.infer<typeof experienceSchema>;
 export type Research = z.infer<typeof researchSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type Credential = z.infer<typeof credentialSchema>;
+export type CaseStudy = z.infer<typeof caseStudySchema>;
 export type VisualKind = z.infer<typeof visualSchema>;
 
 /** Parse + freeze so a malformed entry breaks the build loudly. */
