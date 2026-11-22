@@ -4,10 +4,17 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
- * Static portfolio. No SSR, no client framework — Astro ships zero JS
- * except the two islands that need it (hero 3D, progressive enhancement).
+ * Static portfolio. No SSR, no client framework — Astro ships zero JS bundles;
+ * the small enhancement script is inlined into the HTML.
  */
 export default defineConfig({
+  /**
+   * The dev toolbar docks bottom-centre, which is exactly where the footer
+   * link row sits — measured: it covered the "/uses" link completely, so
+   * clicks hit the toolbar instead of the page. Disable it rather than fight
+   * for the same pixels; nothing on the site depends on it.
+   */
+  devToolbar: { enabled: false },
   site: 'https://shashankgautam.dev',
   output: 'static',
   trailingSlash: 'ignore',

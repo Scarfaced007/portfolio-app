@@ -27,6 +27,7 @@ export const site = {
     { label: "Research", href: "#research" },
     { label: "Stack", href: "#stack" },
     { label: "Notes", href: "/notes" },
+    { label: "Uses", href: "/uses" },
     { label: "About", href: "#about" },
   ],
 } as const;
