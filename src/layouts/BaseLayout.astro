@@ -12,12 +12,17 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** "article" for notes: changes og:type and adds published time. */
+  type?: "website" | "article";
+  publishedTime?: string;
 }
 
 const {
   title = `${site.name} — ${site.role}`,
   description = site.description,
   image = "/og.png",
+  type = "website",
+  publishedTime,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
@@ -53,7 +58,8 @@ const person = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

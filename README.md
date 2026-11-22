@@ -11,7 +11,7 @@ with a single **three.js** island for the hero. No client framework, no trackers
 | Styling | Tailwind 4 + `@theme` tokens | Utilities for layout, design tokens for identity. Contrast is encoded in the tokens so it can't drift. |
 | Language | TypeScript (strict, `noUncheckedIndexedAccess`) | Content is data; the compiler catches a missing metric before deploy. |
 | Content | zod-validated modules (`src/content`) | A typo in a year fails the build instead of shipping silently. `/cv` renders from the same data as the homepage. |
-| 3D | three.js, dynamically imported | ~180 kB gz, only fetched after `load` + idle, only when WebGL exists, paused offscreen. |
+| 3D | none | Removed deliberately: three.js was 130 kB gz of decorative WebGL that said nothing about the work. The scroll-driven "two seconds" section carries the visual weight instead. |
 | Fonts | self-hosted `@fontsource-variable`, latin subset | Two woff2 files instead of a third-party request chain. |
 
 ## Structure
@@ -23,6 +23,8 @@ src/
 │   ├── site.ts         # identity, nav, section copy
 │   ├── portfolio.ts    # experience, research, hero metrics
 │   ├── cases.ts        # case studies (constraint → decision → trade-off)
+│   ├── notes.ts        # short written notes, structured blocks
+│   ├── uses.ts         # /uses — hardware, cluster, toolchain
 │   ├── now.ts          # the dated "Now" block — edit monthly
 │   └── about.ts        # skills, education, certifications, community
 ├── components/         # presentational, one job each
@@ -39,13 +41,14 @@ src/
 │   └── BaseLayout.astro # <head>, SEO/OG/JSON-LD, skip link
 ├── scripts/
 │   ├── enhance.ts      # reveal, counters, progress, tabs, compare, toc (progressive)
-│   ├── seconds.ts      # scroll scrub for TwoSeconds.astro
-│   ├── crystal.ts      # decides *whether* to load 3D
-│   └── crystal-scene.ts# the three.js scene itself
+│   └── seconds.ts      # scroll scrub for TwoSeconds.astro
 ├── styles/global.css   # tokens, base layer, utilities
 └── pages/
     ├── index.astro
     ├── cv.astro        # printable CV, same content as the site
+    ├── uses.astro      # /uses
+    ├── notes/index.astro      # notes index
+    ├── notes/[slug].astro     # one note
     └── work/[slug].astro # case studies generated from content/cases.ts
 ```
 

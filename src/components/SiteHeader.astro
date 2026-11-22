@@ -30,7 +30,7 @@ import { site } from "../content/site";
             site.nav.map((item) => (
               <li>
                 <a
-                  href=`/${item.href}`
+                  href={item.href.startsWith("/") ? item.href : `/${item.href}`}
                   class="block rounded-xl px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white"
                 >
                   {item.label}
@@ -43,6 +43,13 @@ import { site } from "../content/site";
               href="/#contact"
               class="block rounded-xl px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >Contact</a
+            >
+          </li>
+          <li>
+            <a
+              href="/uses"
+              class="block rounded-xl px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+              >Uses</a
             >
           </li>
           <li>
@@ -60,7 +67,7 @@ import { site } from "../content/site";
           site.nav.map((item) => (
             <li>
               <a
-                href=`/${item.href}`
+                href={item.href.startsWith("/") ? item.href : `/${item.href}`}
                 class="group relative text-sm text-white/90 transition-colors hover:text-white"
               >
                 {item.label}

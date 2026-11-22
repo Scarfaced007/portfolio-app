@@ -1,16 +1,20 @@
 ---
-import HeroStage from "./HeroStage.astro";
 import { site } from "../content/site";
 import { heroMetrics } from "../content/portfolio";
 ---
 
-<section id="top" class="relative overflow-hidden bg-black pb-24 pt-[130px] text-center">
+<section id="top" class="relative overflow-hidden bg-black pb-20 pt-[120px] text-center">
   <!-- aurora -->
+  <!-- Two layers, both pure CSS: the aurora gives depth, the column grid gives
+       the hero the same "technical document" texture as the case studies, so it
+       doesn't read as an empty centred text block on a wide screen. -->
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_480px_at_50%_-80px,rgba(0,113,227,0.22),transparent_65%)]"
     aria-hidden="true"
   >
   </div>
+  <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="hero-rule pointer-events-none absolute inset-x-0 bottom-0" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-[1024px] px-5">
     <p class="kicker text-[color:var(--color-blue-bright)]">
@@ -41,31 +45,27 @@ import { heroMetrics } from "../content/portfolio";
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
       <a
+        href="#seconds"
+        class="rounded-full bg-[color:var(--color-blue)] px-7 py-2.5 text-[17px] text-white transition-colors hover:bg-[#0a84ff]"
+        >See the two seconds</a
+      >
+      <a
         href="#work"
-        class="rounded-full bg-[color:var(--color-blue)] px-7 py-2.5 text-[17px] text-white transition-transform hover:scale-[1.03] hover:bg-[#0a84ff]"
-        >See the work</a
+        class="rounded-full border border-[color:var(--color-blue-bright)] bg-[color:var(--color-blue-bright)]/8 px-6 py-2.5 text-[17px] text-[color:var(--color-blue-bright)] transition-colors hover:bg-[color:var(--color-blue-bright)]/15"
+        >Work</a
       >
       <a
         href={site.links.github}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-full border border-[color:var(--color-blue-bright)] bg-[color:var(--color-blue-bright)]/8 px-7 py-2.5 text-[17px] text-[color:var(--color-blue-bright)] transition-colors hover:bg-[color:var(--color-blue-bright)]/15"
+        class="rounded-full border border-white/20 px-6 py-2.5 text-[17px] text-white/90 transition-colors hover:border-white/40 hover:text-white"
         >GitHub ↗</a
-      >
-      <a
-        href={site.links.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="rounded-full border border-[color:var(--color-blue-bright)] bg-[color:var(--color-blue-bright)]/8 px-7 py-2.5 text-[17px] text-[color:var(--color-blue-bright)] transition-colors hover:bg-[color:var(--color-blue-bright)]/15"
-        >LinkedIn ↗</a
       >
     </div>
 
-    <HeroStage />
-
     <!-- outcome metrics -->
     <dl
-      class="mx-auto mt-10 grid max-w-[900px] grid-cols-2 gap-y-7 border-t border-white/15 pt-7 sm:grid-cols-4 sm:gap-0"
+      class="mx-auto mt-14 grid max-w-[900px] grid-cols-2 gap-y-7 border-t border-white/15 pt-7 sm:grid-cols-4 sm:gap-0"
     >
       {
         heroMetrics.map((metric, i) => (
@@ -91,7 +91,7 @@ import { heroMetrics } from "../content/portfolio";
     </dl>
 
     <a
-      href="#work"
+      href="#seconds"
       class="mt-12 inline-flex flex-col items-center gap-2 text-[11px] tracking-[0.14em] text-[color:var(--color-onblack-faint)]"
     >
       SCROLL
@@ -105,6 +105,23 @@ import { heroMetrics } from "../content/portfolio";
 </section>
 
 <style>
+  .hero-grid {
+    background-image:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 92px),
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 92px);
+    mask-image: radial-gradient(680px 420px at 50% 30%, #000 0%, transparent 78%);
+  }
+  .hero-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(41 151 255 / 0.5) 22%,
+      rgb(162 89 255 / 0.5) 78%,
+      transparent
+    );
+  }
+
   /* `transform`, not `scale`: the element starts at scaleX(0) and grows.
      Keeping it in one property avoids the Tailwind `scale-x-0` clash. */
   .swipe-underline {

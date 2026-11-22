@@ -105,6 +105,29 @@ export const caseStudySchema = z.object({
   relatedVisual: visualSchema,
 });
 
+/**
+ * A note is a short piece of writing. Body is structured blocks rather than
+ * markdown so it type-checks and cannot render broken markup.
+ */
+export const noteBlockSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("p"), text: z.string() }),
+  z.object({ type: z.literal("h2"), text: z.string() }),
+  z.object({ type: z.literal("quote"), text: z.string() }),
+  z.object({ type: z.literal("ul"), items: z.array(z.string()).min(1) }),
+]);
+
+export const noteSchema = z.object({
+  slug: z.string(),
+  title: z.string(),
+  /** ISO date — used for ordering and og:published_time */
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  dateLabel: z.string(),
+  readingTime: z.string(),
+  summary: z.string(),
+  tags: z.array(z.string()),
+  body: z.array(noteBlockSchema).min(1),
+});
+
 export const skillGroupSchema = z.object({
   title: z.string(),
   items: z.array(z.string()),
@@ -123,6 +146,8 @@ export type Research = z.infer<typeof researchSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type Credential = z.infer<typeof credentialSchema>;
 export type CaseStudy = z.infer<typeof caseStudySchema>;
+export type Note = z.infer<typeof noteSchema>;
+export type NoteBlock = z.infer<typeof noteBlockSchema>;
 export type VisualKind = z.infer<typeof visualSchema>;
 
 /** Parse + freeze so a malformed entry breaks the build loudly. */

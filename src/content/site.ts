@@ -20,13 +20,13 @@ export const site = {
   hero: {
     eyebrow: "M.Tech AR/VR · IIT Jodhpur",
     headline: ["When an autonomous vehicle faults,", "operators get two seconds.", "I build those seconds."],
-    sub: "At Toyota Industries, Japan I designed the safety-critical HMI alerts that make those two seconds count. Now I'm compressing multilingual AI 6× for low-resource languages at IIT Jodhpur.",
+    sub: "At Toyota Industries in Japan I designed the safety-critical HMI alerts that make those two seconds count. Now I'm compressing multilingual AI 6× for low-resource languages at IIT Jodhpur.",
   },
   nav: [
-    { label: "The two seconds", href: "#seconds" },
     { label: "Work", href: "#work" },
     { label: "Research", href: "#research" },
     { label: "Stack", href: "#stack" },
+    { label: "Notes", href: "/notes" },
     { label: "About", href: "#about" },
   ],
 } as const;
