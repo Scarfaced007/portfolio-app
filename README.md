@@ -1,7 +1,7 @@
 # Shashank Gautam — portfolio
 
-A static, content-driven portfolio built with **Astro 7 + TypeScript + Tailwind CSS 4**,
-with a single **three.js** island for the hero. No client framework, no trackers.
+A static, content-driven portfolio built with **Astro 7 + TypeScript + Tailwind CSS 4**.
+No client framework, no JS bundles, no trackers, no third-party requests.
 
 ## Why this stack
 
@@ -41,7 +41,9 @@ src/
 │   └── BaseLayout.astro # <head>, SEO/OG/JSON-LD, skip link
 ├── scripts/
 │   ├── enhance.ts      # reveal, counters, progress, tabs, compare, toc (progressive)
-│   └── seconds.ts      # scroll scrub for TwoSeconds.astro
+│   ├── seconds.ts      # scroll scrub for TwoSeconds.astro
+│   ├── make-og.mjs     # generates one 1200x630 card per page
+│   └── og-template.html# the card template (paths relative to repo)
 ├── styles/global.css   # tokens, base layer, utilities
 └── pages/
     ├── index.astro
@@ -60,6 +62,7 @@ npm run dev       # local server
 npm run build     # static output in dist/
 npm run preview   # preview the build
 npm run check     # astro check + tsc --noEmit
+npm run og        # regenerate per-page OG cards (needs Chrome/Edge)
 ```
 
 ## Accessibility & performance notes

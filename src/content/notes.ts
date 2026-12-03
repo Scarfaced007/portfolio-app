@@ -17,6 +17,7 @@ export const notes = defineCollection(noteSchema, [
     summary:
       "On the Sanskrit embedding compression, the most consequential decision was not the architecture. It was deciding that cosine similarity would be the number that mattered.",
     tags: ["Research", "Evaluation"],
+    relatedCases: ["sanskrit-embeddings"],
     body: [
       {
         type: "p",
@@ -63,6 +64,7 @@ export const notes = defineCollection(noteSchema, [
     summary:
       "Moving a warehouse control system from REST to NATS removed most of the latency. It also moved every failure mode, and that part isn't in the headline number.",
     tags: ["Systems", "Backend"],
+    relatedCases: ["toyota-hmi"],
     body: [
       {
         type: "p",
@@ -105,6 +107,7 @@ export const notes = defineCollection(noteSchema, [
     summary:
       "Coverage percentage measures how much code you executed. It says nothing about whether two systems agree, which is where failures actually live.",
     tags: ["Testing", "Practice"],
+    relatedCases: ["toyota-hmi"],
     body: [
       {
         type: "p",

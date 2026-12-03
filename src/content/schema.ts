@@ -126,6 +126,8 @@ export const noteSchema = z.object({
   summary: z.string(),
   tags: z.array(z.string()),
   body: z.array(noteBlockSchema).min(1),
+  /** Case-study slugs this note elaborates on. */
+  relatedCases: z.array(z.string()).default([]),
 });
 
 export const skillGroupSchema = z.object({

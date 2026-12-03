@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
- * Static portfolio. No SSR, no client framework — Astro ships zero JS bundles;
- * the small enhancement script is inlined into the HTML.
+ * Static portfolio. No SSR, no client framework, no JS bundles — the small
+ * enhancement script is inlined into the HTML and everything is self-hosted.
  */
 export default defineConfig({
   /**

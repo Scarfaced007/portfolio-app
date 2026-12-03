@@ -1,5 +1,10 @@
 ---
 import { site } from "../content/site";
+
+/** Root-relative path for /notes pages so the link highlights on a note too. */
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isCurrent = (href: string) =>
+  href.startsWith("/") && !href.startsWith("/#") && path.startsWith(href);
 ---
 
 <header
@@ -31,7 +36,11 @@ import { site } from "../content/site";
               <li>
                 <a
                   href={item.href.startsWith("/") ? item.href : `/${item.href}`}
-                  class="block rounded-xl px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  class:list={[
+                    "block rounded-xl px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/10",
+                    isCurrent(item.href) ? "bg-white/12 text-white" : "text-white",
+                  ]}
                 >
                   {item.label}
                 </a>
@@ -68,7 +77,11 @@ import { site } from "../content/site";
             <li>
               <a
                 href={item.href.startsWith("/") ? item.href : `/${item.href}`}
-                class="group relative text-sm text-white/90 transition-colors hover:text-white"
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+                class:list={[
+                  "group relative text-sm transition-colors hover:text-white",
+                  isCurrent(item.href) ? "text-white" : "text-white/90",
+                ]}
               >
                 {item.label}
                 <span
