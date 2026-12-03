@@ -6,7 +6,7 @@ export const site = {
   name: "Shashank Kumar Gautam",
   shortName: "Shashank Gautam",
   role: "Engineer · AI & real-time interfaces",
-  url: "https://shashankgautam.dev",
+  url: "https://portfolio-app-khaki-six.vercel.app",
   description:
     "Shashank Kumar Gautam — M.Tech AR/VR at IIT Jodhpur. Built safety-critical HMI alerts at Toyota Industries, Japan; compresses multilingual AI for low-resource languages.",
   email: "shashankgautam520@gmail.com",

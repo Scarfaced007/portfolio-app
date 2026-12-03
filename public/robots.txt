@@ -4,4 +4,4 @@ Allow: /
 # /cv stays crawlable on purpose: its <meta name="robots" content="noindex">
 # only works if the page can actually be fetched. Excluded from the sitemap.
 
-Sitemap: https://shashankgautam.dev/sitemap-index.xml
+Sitemap: https://portfolio-app-khaki-six.vercel.app/sitemap-index.xml

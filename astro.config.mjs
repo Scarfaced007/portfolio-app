@@ -15,7 +15,9 @@ export default defineConfig({
    * for the same pixels; nothing on the site depends on it.
    */
   devToolbar: { enabled: false },
-  site: 'https://shashankgautam.dev',
+  // Canonical URLs, OG image URLs and the sitemap are generated from this.
+  // Update it whenever the site moves (custom domain included).
+  site: 'https://portfolio-app-khaki-six.vercel.app',
   output: 'static',
   trailingSlash: 'ignore',
   // /cv is intentionally noindex + disallowed in robots.txt, so it must not
