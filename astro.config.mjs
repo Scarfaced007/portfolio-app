@@ -17,7 +17,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // Canonical URLs, OG image URLs and the sitemap are generated from this.
   // Update it whenever the site moves (custom domain included).
-  site: 'https://portfolio-app-khaki-six.vercel.app',
+  site: 'https://shashankgautam.vercel.app',
   output: 'static',
   trailingSlash: 'ignore',
   // /cv is intentionally noindex + disallowed in robots.txt, so it must not
